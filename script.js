@@ -18,11 +18,21 @@ function updateDashboard() {
         leads.filter(lead => lead.status === "Converted").length;
 }
 
+function escapeHTML(value) {
+    return String(value || "").replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    })[char]);
+}
+
 function displayLeads() {
     leadList.innerHTML = "";
 
     leads.forEach((lead, index) => {
-        let row = document.createElement("tr");
+        const row = document.createElement("tr");
 
         row.innerHTML = `
             <td>${escapeHTML(lead.name)}</td>
@@ -53,54 +63,28 @@ function displayLeads() {
     updateDashboard();
 }
 
-function escapeHTML(value) {
-    return String(value).replace(/[&<>"']/g, char => ({
-        "&": "&amp;",
-        "<": "&lt;",
-        ">": "&gt;",
-        '"': "&quot;",
-        "'": "&#39;"
-    })[char]);
-}
-
-
-form.addEventListener("submit", async function(event) {
+form.addEventListener("submit", function(event) {
     event.preventDefault();
 
     const newLead = {
         name: document.getElementById("name").value.trim(),
         email: document.getElementById("email").value.trim(),
-        source: document.getElementById("source").value.trim()
+        source: document.getElementById("source").value.trim(),
+        status: "New",
+        notes: ""
     };
 
-    try {
-        const response = await fetch("http://localhost:5000/api/leads", {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json"
-            },
-            body: JSON.stringify(newLead)
-        });
-
-        const result = await response.json();
-
-        if (!response.ok) {
-            alert(result.message || "Failed to add lead");
-            return;
-        }
-
-        leads.push(result.lead);
-
-        saveLeads();
-        displayLeads();
-        form.reset();
-
-        alert("Lead added successfully!");
-
-    } catch (error) {
-        console.error("Error:", error);
-        alert("Backend connection failed!");
+    if (!newLead.name || !newLead.email || !newLead.source) {
+        alert("Please fill all fields!");
+        return;
     }
+
+    leads.push(newLead);
+    saveLeads();
+    displayLeads();
+    form.reset();
+
+    alert("Lead added successfully!");
 });
 
 function changeStatus(index, status) {
@@ -123,19 +107,3 @@ function deleteLead(index) {
 }
 
 displayLeads();
-async function loadLeadsFromBackend() {
-    try {
-        const response = await fetch("http://localhost:5000/api/leads");
-
-        const data = await response.json();
-
-        leads = data;
-        displayLeads();
-
-        console.log("Leads loaded from backend!");
-    } catch (error) {
-        console.log("Backend connection failed:", error);
-    }
-}
-
-loadLeadsFromBackend();
