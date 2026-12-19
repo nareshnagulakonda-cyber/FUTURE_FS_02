@@ -1,0 +1,2 @@
+# FUTURE_FS_02 — LeadFlow CRM
+Open index.html to use the frontend. It saves leads in browser localStorage. Optional API: open terminal in backend, run `npm install` then `npm start`; visit localhost:5000. API supports GET/POST/PATCH/DELETE. **Limitations:** this starter does not yet persist to MongoDB/MySQL, provide secure admin login, or connect the frontend to the API. Test and extend before claiming full database-backed functionality.

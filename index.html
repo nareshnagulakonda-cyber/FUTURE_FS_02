@@ -1,0 +1,67 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lead Management CRM</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h2>Lead<span>Flow</span></h2>
+    <p>Client Lead Management System</p>
+</header>
+
+<main>
+    <section class="stats">
+        <div class="card">
+            <h3>Total Leads</h3>
+            <h2 id="totalLeads">0</h2>
+        </div>
+        <div class="card">
+            <h3>Contacted</h3>
+            <h2 id="contactedLeads">0</h2>
+        </div>
+        <div class="card">
+            <h3>Converted</h3>
+            <h2 id="convertedLeads">0</h2>
+        </div>
+    </section>
+
+    <section class="panel">
+        <h2>Add New Lead</h2>
+        <form id="leadForm">
+            <input id="name" placeholder="Client Name" required>
+            <input id="email" type="email" placeholder="Email" required>
+            <input id="source" placeholder="Lead Source" required>
+            <button type="submit">Add Lead</button>
+        </form>
+    </section>
+
+    <section class="panel">
+        <h2>Lead Management</h2>
+        <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Source</th>
+                    <th>Status</th>
+                    <th>Notes</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody id="leadList"></tbody>
+        </table>
+        </div>
+    </section>
+</main>
+
+<footer>© 2026 LeadFlow CRM</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
